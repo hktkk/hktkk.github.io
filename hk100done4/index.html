@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e33">
+  <meta name="description" content="第四屆香港百登個人紀錄。在 100 座山峰清單勾選已完成的山峰，點選山名查看地圖位置。">
+  <title>我的百登紀錄｜第四屆香港百登</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/leaflet.js"></script>
+  <script defer src="./vendor/leaflet.markercluster.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap">
+    <span class="brand"><img src="./icon.svg" alt="" width="38" height="38">香港百登</span>
+    <a class="source" href="https://www.life-fever.com/hk100done4" target="_blank" rel="noopener">資料來源 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6m0-6-9 9M8 5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4"/></svg></a>
+  </div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div class="intro-title"><h1 id="title">我的百登紀錄</h1><p>第四屆香港百登 <span>·</span> 2026–2027</p></div>
+      <div class="progress-box">
+        <div class="progress-head"><span>我的進度</span><span id="tally" aria-live="polite"><b id="total-done">0</b> / 100 座</span></div>
+        <progress id="progress" value="0" max="100" aria-label="已完成的山峰"></progress>
+        <small id="storage-note" role="status">進度儲存在此瀏覽器</small>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="list-panel" id="list-panel" aria-labelledby="list-title">
+        <div class="list-tools">
+          <div class="section-head"><h2 id="list-title" tabindex="-1">山峰清單</h2><a class="mobile-jump" href="#map-title">查看地圖</a></div>
+          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="query" placeholder="搜尋山名、編號或分區" aria-label="搜尋山名、編號或分區" autocomplete="off"></label>
+          <div class="filters" aria-label="完成狀態" role="group">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="open" aria-pressed="false">未完成</button>
+            <button type="button" data-filter="done" aria-pressed="false">已完成</button>
+          </div>
+        </div>
+        <div class="table-scroll" id="table-scroll" tabindex="0" aria-label="山峰清單，可向下捲動">
+          <table><caption class="sr">第四屆香港百登山峰清單，按山名可在地圖定位。</caption>
+            <thead><tr><th scope="col">完成</th><th scope="col">編號</th><th scope="col">山峰</th><th scope="col">海拔</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty" hidden>沒有符合條件的山峰</p>
+        </div>
+        <div class="list-foot" id="results" aria-live="polite">共 100 座山峰</div>
+      </section>
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="map-head section-head"><h2 id="map-title" tabindex="-1">山峰地圖</h2><div class="map-actions"><a class="mobile-jump" href="#list-title">返回清單</a><button type="button" class="overview" id="overview">全覽</button></div></div>
+        <div class="map-wrap">
+          <div id="map" aria-label="互動山峰地圖"></div>
+          <span id="tile-status" role="status" hidden>底圖未能載入，請檢查網絡連線。</span>
+        </div>
+        <div id="detail" class="detail" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer>山峰及定位資料取自 LIFE FEVER 第四屆香港百登<span class="foot-links"><a href="https://drive.google.com/file/d/1S-pKf-2_eMTvlfet3sTpn08gEdJ3EiD4/view" target="_blank" rel="noopener">打卡位置表</a><a href="https://drive.google.com/file/d/1umlMhdQveFfvN81VCOPuGbfZ-DadJ8Eb/view" target="_blank" rel="noopener">官方 GPX</a></span></footer>
+  </main>
+  <noscript>請啟用 JavaScript 以使用山峰清單和互動地圖。</noscript>
+</body>
+</html>
